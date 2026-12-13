@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The widget is drawn as a bitmap by WidgetRenderer (custom font, frosted glass, glow).
+     Two bitmaps (amounts shown / hidden) sit in a ViewFlipper so the eye cross-fades between them.
+     Transparent zones on top line up with the eye (top-left) and the + button (bottom-right). -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widget_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <ViewFlipper
+        android:id="@+id/widget_flip"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:inAnimation="@anim/widget_fade_in"
+        android:outAnimation="@anim/widget_fade_out">
+
+        <ImageView
+            android:id="@+id/widget_img_shown"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:contentDescription="Spending this month"
+            android:scaleType="fitXY"
+            android:src="@drawable/widget_bg" />
+
+        <ImageView
+            android:id="@+id/widget_img_hidden"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:contentDescription="Amounts hidden"
+            android:scaleType="fitXY"
+            android:src="@drawable/widget_bg" />
+    </ViewFlipper>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="30"
+            android:orientation="horizontal">
+
+            <FrameLayout
+                android:id="@+id/widget_eye_hit"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="55"
+                android:contentDescription="Hide or show amounts" />
+
+            <FrameLayout
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="45" />
+        </LinearLayout>
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="22" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="48"
+            android:orientation="horizontal">
+
+            <FrameLayout
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="72" />
+
+            <FrameLayout
+                android:id="@+id/widget_add_hit"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="28"
+                android:contentDescription="Add expense" />
+        </LinearLayout>
+    </LinearLayout>
+</FrameLayout>
